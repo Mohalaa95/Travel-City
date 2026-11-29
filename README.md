@@ -4,6 +4,7 @@
 
 - الريپو: `travel-city`
 - الحساب: `Mohalaa95`
+- النشر: Cloudflare Pages + Cloudflare Worker (من نفس الريپو)
 
 ## استنساخ الريپو
 
