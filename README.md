@@ -5,6 +5,8 @@
 - الريپو: `Travel-City`
 - الحساب: `Mohalaa95`
 - النشر: Cloudflare Pages + Cloudflare Worker (من نفس الريپو)
+- Pages: https://travel-city-8d3.pages.dev
+- Worker: https://travel-city.mohamedalaaeldienmohamed.workers.dev
 
 ## استنساخ الريپو
 
