@@ -44,9 +44,7 @@
 <body>
 <main>
   <h1>الدفع وتأكيد الحجز</h1>
-  <p>راجع ملخص طلبك وسيب بيانات التواصل. فريق الحجز هيتواصل معاك لتأكيد وسيلة الدفع المناسبة — مفيش دفع إلكتروني مباشر من الصفحة دي حالياً.</p>
-  <div id="summary"></div>
-  <p id="total" class="total"></p>
+  <p>سيب بيانات التواصل وبيانات الرحلة اللي عايز تحجزها. فريق الحجز هيتواصل معاك لتأكيد وسيلة الدفع المناسبة — مفيش دفع إلكتروني مباشر من الصفحة دي حالياً.</p>
   <form id="payment-form">
     <label for="name">الاسم بالكامل</label>
     <input id="name" name="name" required>
@@ -57,32 +55,14 @@
     <button class="btn" type="submit">تأكيد الطلب</button>
   </form>
   <div id="done">تم استلام طلبك بنجاح. هنكلمك على الرقم اللي سبته لتأكيد الحجز والدفع.</div>
-  <p><a href="cart.html">رجوع للسلة</a></p>
+  <p><a href="Offers%20Data/sharm-el-sheikh-2027.html">تصفح العروض</a></p>
   <script>
-    let cart = [];
-    try { cart = JSON.parse(localStorage.getItem('travel-cart') || '[]'); } catch (e) { cart = []; }
-    let total = 0;
-    const box = document.getElementById('summary');
-    if (!cart.length) {
-      box.innerHTML = '<p>السلة فاضية. <a href="Offers%20Data/sharm-el-sheikh-2027.html">تصفح العروض الأول</a></p>';
-    } else {
-      let rows = '<table><tr><th>الرحلة / الفندق</th><th>السعر</th></tr>';
-      cart.forEach(function (item) {
-        const price = Number(item.price) || 0;
-        total += price * (Number(item.qty) || 1);
-        rows += '<tr><td>' + item.name + '</td><td>' + price.toLocaleString('en-US') + ' ج</td></tr>';
-      });
-      rows += '</table>';
-      box.innerHTML = rows;
-      document.getElementById('total').textContent = 'الإجمالي: ' + total.toLocaleString('en-US') + ' ج';
-    }
     document.getElementById('payment-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (window.fbq) fbq('track', 'Purchase', {value: total, currency: 'EGP'});
-      if (window.ttq) ttq.track('PlaceAnOrder', {value: total, currency: 'EGP'});
-      if (window.snaptr) snaptr('track', 'PURCHASE', {price: total, currency: 'EGP'});
-      if (window.gtag) gtag('event', 'purchase', {value: total, currency: 'EGP'});
-      localStorage.removeItem('travel-cart');
+      if (window.fbq) fbq('track', 'Purchase', {currency: 'EGP'});
+      if (window.ttq) ttq.track('PlaceAnOrder', {currency: 'EGP'});
+      if (window.snaptr) snaptr('track', 'PURCHASE', {currency: 'EGP'});
+      if (window.gtag) gtag('event', 'purchase', {currency: 'EGP'});
       document.getElementById('done').style.display = 'block';
       ev.target.reset();
     });
