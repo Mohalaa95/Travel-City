@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدفع وتأكيد الحجز</title>
+<style>
+  body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;margin:24px;color:#222;background:#f4f6f9}
+  main{max-width:800px;margin:0 auto;background:#fff;border-radius:12px;padding:20px 24px}
+  h1{font-size:24px;margin-top:0}
+  label{display:block;margin:12px 0 4px;font-weight:bold}
+  input,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+  table{border-collapse:collapse;width:100%;margin-top:12px}
+  th,td{border:1px solid #ccc;padding:8px;text-align:right}
+  th{background:#0f3b57;color:#fff}
+  .btn{display:inline-block;margin-top:16px;padding:10px 22px;border:0;border-radius:999px;background:#0f9d58;color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
+  .total{font-weight:bold;font-size:18px;margin-top:12px}
+  #done{display:none;background:#e8f6ee;border-radius:8px;padding:12px 16px;margin-top:16px}
+</style>
+<script>
+  const PIXELS = {
+    meta: "",
+    tiktok: "",
+    snapchat: "",
+    google: ""
+  };
+  if (PIXELS.meta) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXELS.meta); fbq('track', 'PageView'); fbq('track', 'InitiateCheckout');
+  }
+  if (PIXELS.tiktok) {
+    !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["track","page","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.factory=function(m){return function(){var a=[].slice.call(arguments);a.unshift(m);ttq.push(a);return ttq}};ttq.methods.forEach(function(m){ttq[m]=ttq.factory(m)});ttq.load=function(id){var s=d.createElement("script");s.async=true;s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+id+"&lib=ttq";var n=d.getElementsByTagName("script")[0];n.parentNode.insertBefore(s,n);ttq._i=ttq._i||{};ttq._i[id]=[];ttq._i[id].push(["start"]);ttq._i[id].push(["complete"]);ttq._t=ttq._t||{};ttq._t[id]=ttq._t[id]||{};ttq._t[id].page=ttq._t[id].page||{};ttq._t[id].page.pageview=function(){};ttq._i[id].push(["setAccountId",id])};ttq.load(PIXELS.tiktok);ttq.page();}(window,document,'ttq');
+  }
+  if (PIXELS.snapchat) {
+    !function(e,t,u){e._snaptr||(e._snaptr=function(){e._snaptr.handleRequest?e._snaptr.handleRequest.apply(e._snaptr,arguments):e._snaptr.queue.push(arguments)});e._snaptr.queue=[];var s=t.createElement("script");s.async=!0;s.src=u;var n=t.getElementsByTagName("script")[0];n.parentNode.insertBefore(s,n)}(window,document,'https://sc-static.net/scevent.min.js');
+    snaptr('init', PIXELS.snapchat); snaptr('track', 'PAGE_VIEW');
+  }
+  if (PIXELS.google) {
+    const g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+PIXELS.google; document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments)} window.gtag=gtag; gtag('js', new Date()); gtag('config', PIXELS.google);
+  }
+</script>
+</head>
+<body>
+<main>
+  <h1>الدفع وتأكيد الحجز</h1>
+  <p>راجع ملخص طلبك وسيب بيانات التواصل. فريق الحجز هيتواصل معاك لتأكيد وسيلة الدفع المناسبة — مفيش دفع إلكتروني مباشر من الصفحة دي حالياً.</p>
+  <div id="summary"></div>
+  <p id="total" class="total"></p>
+  <form id="payment-form">
+    <label for="name">الاسم بالكامل</label>
+    <input id="name" name="name" required>
+    <label for="phone">رقم الموبايل (واتساب)</label>
+    <input id="phone" name="phone" type="tel" required>
+    <label for="notes">ملاحظات (اختياري)</label>
+    <textarea id="notes" name="notes" rows="3"></textarea>
+    <button class="btn" type="submit">تأكيد الطلب</button>
+  </form>
+  <div id="done">تم استلام طلبك بنجاح. هنكلمك على الرقم اللي سبته لتأكيد الحجز والدفع.</div>
+  <p><a href="cart.html">رجوع للسلة</a></p>
+  <script>
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('travel-cart') || '[]'); } catch (e) { cart = []; }
+    let total = 0;
+    const box = document.getElementById('summary');
+    if (!cart.length) {
+      box.innerHTML = '<p>السلة فاضية. <a href="Offers%20Data/sharm-el-sheikh-2027.html">تصفح العروض الأول</a></p>';
+    } else {
+      let rows = '<table><tr><th>الرحلة / الفندق</th><th>السعر</th></tr>';
+      cart.forEach(function (item) {
+        const price = Number(item.price) || 0;
+        total += price * (Number(item.qty) || 1);
+        rows += '<tr><td>' + item.name + '</td><td>' + price.toLocaleString('en-US') + ' ج</td></tr>';
+      });
+      rows += '</table>';
+      box.innerHTML = rows;
+      document.getElementById('total').textContent = 'الإجمالي: ' + total.toLocaleString('en-US') + ' ج';
+    }
+    document.getElementById('payment-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (window.fbq) fbq('track', 'Purchase', {value: total, currency: 'EGP'});
+      if (window.ttq) ttq.track('PlaceAnOrder', {value: total, currency: 'EGP'});
+      if (window.snaptr) snaptr('track', 'PURCHASE', {price: total, currency: 'EGP'});
+      if (window.gtag) gtag('event', 'purchase', {value: total, currency: 'EGP'});
+      localStorage.removeItem('travel-cart');
+      document.getElementById('done').style.display = 'block';
+      ev.target.reset();
+    });
+  </script>
+</main>
+</body>
+</html>
